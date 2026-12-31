@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة فك الشفرات | GSM Pro - خدمات الموبايل الرقمية</title>
+    <style>
+        /* ==================== متغيرات التصميم (Dark Tech) ==================== */
+        :root {
+            --bg-main: #060b14;
+            --bg-surface: #0d1526;
+            --bg-surface-hover: #131f38;
+            --bg-deep: #09101d;
+            --border-color: #1e293b;
+            --border-accent: rgba(6, 182, 212, 0.45);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --cyan: #06b6d4;
+            --cyan-light: #22d3ee;
+            --blue: #2563eb;
+            --emerald: #10b981;
+            --rose: #f43f5e;
+            --amber: #f59e0b;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --shadow-glow: 0 0 28px -6px rgba(6, 182, 212, 0.4);
+            --font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+        }
+
+        /* ==================== إعادة الضبط والأساسيات ==================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        svg {
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .tech-grid {
+            background-image:
+                linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+            background-size: 42px 42px;
+        }
+
+        /* ==================== الشريط العلوي (Header) ==================== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(6, 11, 20, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 74px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: var(--cyan-light);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan-light);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-auth {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(37, 99, 235, 0.16));
+            border: 1px solid var(--border-accent);
+            color: var(--cyan-light);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .btn-auth:hover {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #fff;
+        }
+
+        .user-menu-wrap {
+            position: relative;
+        }
+
+        .user-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-accent);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            left: 0;
+            top: calc(100% + 8px);
+            width: 225px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            z-index: 60;
+        }
+
+        .dropdown-head {
+            padding: 12px 14px;
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dropdown-email {
+            font-size: 0.78rem;
+            color: var(--cyan-light);
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            word-break: break-all;
+        }
+
+        .verified-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--emerald);
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .dropdown-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 14px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: background 0.2s;
+            text-align: right;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-surface-hover);
+            color: var(--cyan-light);
+        }
+
+        .dropdown-item.danger {
+            color: var(--rose);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .dropdown-item.danger:hover {
+            background: rgba(244, 63, 94, 0.1);
+            color: var(--rose);
+        }
+
+        .btn-cart {
+            position: relative;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .btn-cart:hover {
+            border-color: var(--cyan);
+            color: var(--cyan-light);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-nav {
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-nav a {
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .mobile-nav a:hover {
+            background: var(--bg-surface);
+            color: var(--cyan-light);
+        }
+
+        /* ==================== القسم الرئيسي (Hero Section) ==================== */
+        .hero {
+            position: relative;
+            padding: 132px 0 80px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-glow-1, .hero-glow-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-glow-1 {
+            width: 320px;
+            height: 320px;
+            top: 40px;
+            right: 5%;
+            background: rgba(6, 182, 212, 0.16);
+        }
+
+        .hero-glow-2 {
+            width: 360px;
+            height: 360px;
+            bottom: 0;
+            left: 5%;
+            background: rgba(37, 99, 235, 0.16);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: var(--cyan-light);
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan-light);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.35rem);
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--cyan-light), #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(0.95rem, 2vw, 1.12rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-glow);
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--cyan);
+            color: var(--cyan-light);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: rgba(13, 21, 38, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px 16px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--cyan-light);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* ==================== قسم الخدمات ==================== */
+        .section {
+            padding: 72px 0;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 38px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(1.6rem, 3vw, 2.25rem);
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .section-head p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .services-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            white-space: nowrap;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 700;
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--cyan);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 290px;
+        }
+
+        .search-box svg {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 38px 10px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--cyan);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s;
+        }
+
+        .service-card:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--border-accent);
+            transform: translateY(-3px);
+        }
+
+        .service-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .service-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            color: var(--cyan-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(6, 182, 212, 0.14);
+            color: var(--cyan-light);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .service-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .service-meta {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 18px;
+        }
+
+        .service-meta strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .service-meta .time-val {
+            color: var(--cyan-light);
+            font-weight: 700;
+        }
+
+        .service-footer {
+            padding-top: 14px;
+            border-top: 1px solid rgba(30, 41, 59, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .price-label {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .price-val {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-sm-primary {
+            padding: 9px 14px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: opacity 0.2s;
+        }
+
+        .btn-sm-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-icon-cart {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background: #17233b;
+            border: 1px solid var(--border-color);
+            color: var(--cyan-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .btn-icon-cart:hover {
+            border-color: var(--cyan);
+            background: rgba(6, 182, 212, 0.15);
+        }
+
+        /* ==================== قسم تتبع الطلب ==================== */
+        .track-section {
+            padding: 72px 0;
+            background: var(--bg-deep);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .track-card {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+        }
+
+        .demo-link {
+            color: var(--cyan-light);
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-weight: 800;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        .track-form {
+            display: flex;
+            gap: 10px;
+            max-width: 540px;
+            margin: 24px auto 0;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-main);
+            border: 1px solid #334155;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field-input:focus {
+            border-color: var(--cyan);
+        }
+
+        .track-result {
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .order-summary-box {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .status-tag {
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .status-done {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .status-progress {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--cyan-light);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+        }
+
+        .progress-steps {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+        }
+
+        .progress-track {
+            position: absolute;
+            top: 19px;
+            right: 36px;
+            left: 36px;
+            height: 4px;
+            background: #1e293b;
+            z-index: 0;
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 19px;
+            right: 36px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            z-index: 0;
+            transition: width 0.4s ease;
+        }
+
+        .step-node {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            background: var(--bg-main);
+            border: 2px solid #334155;
+            color: var(--text-muted);
+        }
+
+        .step-node.active .step-circle {
+            background: var(--cyan);
+            border-color: var(--cyan-light);
+            color: #fff;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .step-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .step-node.active .step-label {
+            color: var(--text-primary);
+        }
+
+        /* ==================== التذييل (Footer) ==================== */
+        .site-footer {
+            padding: 36px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ==================== النوافذ المنبثقة (Modals) ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(2, 6, 14, 0.82);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 460px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: var(--bg-surface);
+            border: 1px solid #334155;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg-deep);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h3 {
+            font-size: 1.02rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .close-btn {
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-surface-hover);
+            color: #fff;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap .field-input {
+            padding-left: 42px;
+        }
+
+        .toggle-pw {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            padding: 4px;
+        }
+
+        .toggle-pw:hover {
+            color: var(--cyan-light);
+        }
+
+        .error-box {
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            margin-bottom: 14px;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #080f1c;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .auth-tab {
+            padding: 9px;
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .auth-tab.active {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #fff;
+        }
+
+        .otp-inputs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 18px 0;
+            direction: ltr;
+        }
+
+        .otp-digit {
+            width: 46px;
+            height: 50px;
+            border-radius: 10px;
+            background: var(--bg-main);
+            border: 1px solid #334155;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #fff;
+            outline: none;
+        }
+
+        .otp-digit:focus {
+            border-color: var(--cyan-light);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.25);
+        }
+
+        /* ==================== سلة المشتريات الجانبية (Drawer) ==================== */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(2, 6, 14, 0.78);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .drawer-panel {
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: var(--bg-deep);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cart-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #17233b;
+            border: 1px solid #334155;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            border-color: var(--cyan);
+        }
+
+        .drawer-footer {
+            padding: 18px;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .total-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .total-price {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--cyan-light);
+        }
+
+        /* ==================== بانر محاكاة البريد الإلكتروني (OTP Demo) ==================== */
+        .email-sim-banner {
+            position: fixed;
+            top: 86px;
+            right: 20px;
+            z-index: 70;
+            width: calc(100% - 40px);
+            max-width: 390px;
+            background: var(--bg-surface);
+            border: 1px solid var(--cyan);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .sim-code {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 14px;
+            border-radius: 8px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-accent);
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 0.25em;
+            color: #fff;
+            direction: ltr;
+        }
+
+        /* ==================== Toast & WhatsApp ==================== */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 80;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-accent);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+        }
+
+        .whatsapp-fab {
+            position: fixed;
+            bottom: 22px;
+            left: 22px;
+            z-index: 45;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #22c55e;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-fab:hover {
+            transform: scale(1.08);
+        }
+
+        /* ==================== تنسيقات لوحة المشرف (مخفية عن الزوار) ==================== */
+        .admin-active-bar {
+            background: rgba(16, 185, 129, 0.16);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.4);
+            color: var(--emerald);
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 6px 16px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .admin-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald);
+            display: inline-block;
+            animation: pulse 1.6s infinite;
+        }
+
+        .admin-modal-box {
+            max-width: 980px;
+            width: 100%;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 18px;
+            background: #080f1c;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .admin-tab {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .admin-tab.active {
+            background: linear-gradient(135deg, var(--emerald), #059669);
+            color: #041b13;
+            border-color: transparent;
+        }
+
+        .admin-body {
+            padding: 18px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .admin-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+            font-size: 0.84rem;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+            vertical-align: middle;
+        }
+
+        .admin-table th {
+            background: var(--bg-deep);
+            color: var(--text-secondary);
+            font-weight: 800;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: var(--bg-main);
+            border: 1px solid #334155;
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            outline: none;
+        }
+
+        .admin-input:focus {
+            border-color: var(--emerald);
+        }
+
+        .btn-admin-save {
+            padding: 7px 12px;
+            border-radius: 8px;
+            background: var(--emerald);
+            color: #041b13;
+            font-size: 0.78rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .btn-admin-save:hover { opacity: 0.9; }
+
+        .btn-admin-del {
+            padding: 7px 10px;
+            border-radius: 8px;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: var(--rose);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .btn-admin-del:hover {
+            background: var(--rose);
+            color: #fff;
+        }
+
+        .admin-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .admin-cred-hint {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #a7f3d0;
+            font-size: 0.8rem;
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        /* ==================== التجاوب مع الشاشات الصغيرة ==================== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: flex; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .track-form { flex-direction: column; }
+            .btn-auth .auth-text-full { display: none; }
+            .btn-auth .auth-text-short { display: inline; }
+            .admin-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @media (min-width: 769px) {
+            .btn-auth .auth-text-short { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== الشريط العلوي (Header) ==================== -->
+    <header class="site-header">
+        <div id="admin-active-bar" class="admin-active-bar hidden">
+            <span><span class="admin-dot"></span> وضع المشرف مفعّل (خاص بك)</span>
+            <button type="button" id="bar-open-admin" style="text-decoration: underline; font-weight: 800;">فتح لوحة التحكم</button>
+            <button type="button" id="bar-logout-admin" style="color: #fda4af; font-weight: 700;">خروج المشرف</button>
+        </div>
+        <div class="container header-inner">
+            <a href="#home" class="brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <path d="M12 18h.01"></path>
+                        <path d="M9 10a3 3 0 0 1 6 0"></path>
+                        <path d="M10.5 13h3"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title" id="brand-title-el">بوابة فك الشفرات</div>
+                    <div class="brand-sub">GSM PRO SERVER</div>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="التنقل الرئيسي">
+                <a href="#home">الرئيسية</a>
+                <a href="#services">الخدمات</a>
+                <a href="#track">تتبع الطلب</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="open-auth-btn" class="btn-auth">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <circle cx="12" cy="10" r="2.5"></circle>
+                    </svg>
+                    <span class="auth-text-full">تسجيل الدخول / حساب جديد</span>
+                    <span class="auth-text-short">دخول</span>
+                </button>
+
+                <div id="user-menu-wrap" class="user-menu-wrap hidden">
+                    <button type="button" id="user-menu-btn" class="user-menu-btn">
+                        <span class="user-avatar" id="user-avatar-letter">ع</span>
+                        <span id="user-display-name" style="max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">العميل</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div id="user-dropdown" class="user-dropdown hidden">
+                        <div class="dropdown-head">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">مرحباً بك،</div>
+                            <div id="dropdown-user-email" class="dropdown-email">user@email.com</div>
+                            <span class="verified-pill">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                بريد موثّق
+                            </span>
+                        </div>
+                        <button type="button" id="my-orders-btn" class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect></svg>
+                            طلباتي
+                        </button>
+                        <button type="button" id="logout-btn" class="dropdown-item danger">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            تسجيل الخروج
+                        </button>
+                    </div>
+                </div>
+
+                <button type="button" id="open-cart-btn" class="btn-cart" aria-label="سلة المشتريات">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span id="cart-badge" class="cart-badge">0</span>
+                </button>
+
+                <button type="button" id="mobile-menu-btn" class="mobile-toggle" aria-label="القائمة">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-nav" class="mobile-nav hidden">
+            <a href="#home">الرئيسية</a>
+            <a href="#services">الخدمات</a>
+            <a href="#track">تتبع الطلب</a>
+        </div>
+    </header>
+
+    <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+    <section id="home" class="hero tech-grid">
+        <div class="hero-glow-1"></div>
+        <div class="hero-glow-2"></div>
+        <div class="container hero-content">
+            <div class="status-pill">
+                <span class="pulse-dot"></span>
+                سيرفر أوتوماتيكي سريع • متصل الآن 24/7
+            </div>
+            <h1>
+                المنصة الاحترافية لخدمات
+                <span class="gradient-text">فك الشفرات والـ FRP والآي كلاود</span>
+            </h1>
+            <p>
+                تنفيذ رسمي وآمن عن بُعد لجميع الهواتف الذكية (iPhone, Samsung, Xiaomi, Oppo) بأسعار تنافسية وضمان استرداد المبلغ تلقائياً في حال عدم نجاح العملية.
+            </p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    تصفح الخدمات الآن
+                </a>
+                <a href="#track" class="btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    تتبع حالة طلبك
+                </a>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">5 - 30 دقيقة</div>
+                    <div class="stat-label">متوسط سرعة التنفيذ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98.7%</div>
+                    <div class="stat-label">نسبة نجاح العمليات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">دعم فني متواصل</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الخدمات التفاعلي ==================== -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>خدماتنا <span class="gradient-text">الرقمية</span></h2>
+                <p>اختر القسم المناسب أو ابحث باسم الجهاز لمشاهدة الأسعار ووقت التنفيذ التقريبي.</p>
+            </div>
+
+            <div class="services-toolbar">
+                <div class="tabs" id="category-tabs">
+                    <button type="button" class="tab-btn active" data-category="all">الكل</button>
+                    <button type="button" class="tab-btn" data-category="unlock">فك الشفرات</button>
+                    <button type="button" class="tab-btn" data-category="frp">FRP</button>
+                    <button type="button" class="tab-btn" data-category="icloud">آي كلاود</button>
+                    <button type="button" class="tab-btn" data-category="imei">فحص IMEI</button>
+                </div>
+
+                <div class="search-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" id="service-search" class="search-input" placeholder="ابحث عن جهاز أو خدمة...">
+                </div>
+            </div>
+
+            <div id="services-grid" class="services-grid"></div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم تتبع الطلبات الحي ==================== -->
+    <section id="track" class="track-section">
+        <div class="container">
+            <div class="track-card">
+                <div class="section-head" style="margin-bottom: 12px;">
+                    <h2>تتبع حالة طلبك</h2>
+                    <p>
+                        أدخل رقم الطلب للاطلاع على حالة التنفيذ. جرّب:
+                        <button type="button" class="demo-link" onclick="trackDemo('GSM-1042')">GSM-1042</button>
+                        أو
+                        <button type="button" class="demo-link" onclick="trackDemo('GSM-2089')">GSM-2089</button>
+                    </p>
+                </div>
+
+                <form id="track-form" class="track-form">
+                    <input type="text" id="track-input" class="field-input" placeholder="مثال: GSM-1042" style="text-align: center; font-family: ui-monospace, monospace; text-transform: uppercase;" required>
+                    <button type="submit" class="btn-primary" style="white-space: nowrap;">بحث عن الطلب</button>
+                </form>
+
+                <div id="track-result" class="track-result hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== التذييل ==================== -->
+    <footer class="site-footer">
+        <div class="container">
+            © 2026 بوابة فك الشفرات (GSM Pro) — جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة الطلب السريع (Modal) ==================== -->
+    <div id="order-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-light)" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    طلب خدمة سريع
+                </h3>
+                <button type="button" class="close-btn" id="close-order-modal" aria-label="إغلاق">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;">
+                    <div id="modal-service-name" style="font-weight: 800; font-size: 0.96rem;"></div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 0.82rem; color: var(--text-secondary);">
+                        <span id="modal-service-time"></span>
+                        <strong id="modal-service-price" style="color: var(--cyan-light); font-size: 1rem;"></strong>
+                    </div>
+                </div>
+                <form id="quick-order-form">
+                    <div class="form-group">
+                        <label class="form-label" for="modal-imei">رقم الـ IMEI أو السيريال نمبر (15 رقم أو نص)</label>
+                        <input type="text" id="modal-imei" class="field-input" dir="ltr" required minlength="6" placeholder="مثال: 356938035643809">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modal-email">البريد الإلكتروني</label>
+                        <input type="email" id="modal-email" class="field-input" dir="ltr" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modal-notes">ملاحظات إضافية (اختياري)</label>
+                        <textarea id="modal-notes" class="field-input" rows="2" placeholder="موديل الجهاز أو أي تفاصيل أخرى..."></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 18px;">
+                        <button type="submit" class="btn-primary" style="flex: 1;">تأكيد الطلب الآن</button>
+                        <button type="button" id="modal-add-cart" class="btn-secondary">للسلة</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== سلة المشتريات الجانبية (Drawer) ==================== -->
+    <div id="cart-drawer" class="drawer-overlay hidden">
+        <div class="drawer-panel">
+            <div class="modal-header">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-light)" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    سلة المشتريات
+                </h3>
+                <button type="button" class="close-btn" id="close-cart-btn" aria-label="إغلاق">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div id="cart-items" class="drawer-items"></div>
+            <div class="drawer-footer">
+                <div class="total-row">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total" class="total-price">$0.00</span>
+                </div>
+                <button type="button" id="checkout-btn" class="btn-primary" style="width: 100%;" disabled>إتمام الطلب الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة المصادقة والتحقق (Auth & OTP Modal) ==================== -->
+    <div id="auth-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="auth-modal-title">تسجيل الدخول</h3>
+                <button type="button" class="close-btn" id="close-auth-modal" aria-label="إغلاق">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+
+            <div id="auth-tabs" class="auth-tabs">
+                <button type="button" id="tab-login" class="auth-tab active">تسجيل الدخول</button>
+                <button type="button" id="tab-register" class="auth-tab">إنشاء حساب جديد</button>
+            </div>
+
+            <form id="login-form" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" class="field-input" dir="ltr" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">كلمة المرور</label>
+                    <div class="password-wrap">
+                        <input type="password" id="login-password" class="field-input" dir="ltr" required placeholder="••••••••">
+                        <button type="button" class="toggle-pw" data-target="login-password" aria-label="إظهار كلمة المرور">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="login-error" class="error-box hidden"></div>
+                <button type="submit" class="btn-primary" style="width: 100%;">دخول إلى الحساب</button>
+            </form>
+
+            <form id="register-form" class="modal-body hidden">
+                <div class="form-group">
+                    <label class="form-label" for="reg-name">الاسم الكامل</label>
+                    <input type="text" id="reg-name" class="field-input" required minlength="3" placeholder="مثال: أحمد محمد">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-email">البريد الإلكتروني</label>
+                    <input type="email" id="reg-email" class="field-input" dir="ltr" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-password">كلمة المرور</label>
+                    <div class="password-wrap">
+                        <input type="password" id="reg-password" class="field-input" dir="ltr" required minlength="6" placeholder="6 أحرف على الأقل">
+                        <button type="button" class="toggle-pw" data-target="reg-password" aria-label="إظهار كلمة المرور">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-confirm">تأكيد كلمة المرور</label>
+                    <div class="password-wrap">
+                        <input type="password" id="reg-confirm" class="field-input" dir="ltr" required minlength="6" placeholder="أعد كتابة كلمة المرور">
+                        <button type="button" class="toggle-pw" data-target="reg-confirm" aria-label="إظهار كلمة المرور">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="reg-error" class="error-box hidden"></div>
+                <button type="submit" class="btn-primary" style="width: 100%;">إنشاء الحساب وإرسال كود التحقق</button>
+            </form>
+
+            <div id="otp-step" class="modal-body hidden" style="text-align: center;">
+                <p style="font-size: 0.88rem; color: var(--text-secondary);">أرسلنا كود تحقق مكون من 6 أرقام إلى:</p>
+                <p id="otp-email-display" style="font-family: ui-monospace, monospace; color: var(--cyan-light); font-weight: 800; margin-top: 4px;" dir="ltr"></p>
+
+                <div class="otp-inputs">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="رقم 1">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="رقم 2">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="رقم 3">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="رقم 4">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="رقم 5">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="رقم 6">
+                </div>
+
+                <div id="otp-error" class="error-box hidden"></div>
+                <button type="button" id="verify-otp-btn" class="btn-primary" style="width: 100%;">تأكيد الكود وتفعيل الحساب</button>
+
+                <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 0.82rem; border-top: 1px solid var(--border-color); padding-top: 12px;">
+                    <button type="button" id="edit-email-btn" style="color: var(--text-secondary); font-weight: 700;">تعديل البريد</button>
+                    <button type="button" id="resend-otp-btn" style="color: var(--cyan-light); font-weight: 700;" disabled>إعادة الإرسال (<span id="otp-timer">60</span>ث)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة طلباتي ==================== -->
+    <div id="orders-modal" class="modal-overlay hidden">
+        <div class="modal-box" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>سجل طلباتي</h3>
+                <button type="button" class="close-btn" id="close-orders-modal" aria-label="إغلاق">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div id="my-orders-list" class="modal-body" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تسجيل دخول المشرف (Admin Login) ==================== -->
+    <div id="admin-login-modal" class="modal-overlay hidden">
+        <div class="modal-box" style="max-width: 430px;">
+            <div class="modal-header">
+                <h3>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                    دخول المشرف الخاص
+                </h3>
+                <button type="button" class="close-btn" id="close-admin-login" aria-label="إغلاق">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <form id="admin-login-form" class="modal-body">
+                <div class="admin-cred-hint">
+                    <strong>طريقة فتح هذه النافذة لك فقط:</strong><br>
+                    أضف <code dir="ltr">#admin</code> أو <code dir="ltr">?admin=1</code> للرابط، أو اضغط <code dir="ltr">Ctrl + Shift + A</code>.<br>
+                    الدخول الافتراضي: <code dir="ltr">admin</code> / <code dir="ltr">admin123</code>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="admin-user-input">اسم المستخدم أو البريد الإلكتروني</label>
+                    <input type="text" id="admin-user-input" class="field-input" dir="ltr" required placeholder="admin@gsmpro.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="admin-pass-input">كلمة مرور المشرف</label>
+                    <div class="password-wrap">
+                        <input type="password" id="admin-pass-input" class="field-input" dir="ltr" required placeholder="••••••••">
+                        <button type="button" class="toggle-pw" data-target="admin-pass-input" aria-label="إظهار كلمة المرور">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="admin-login-error" class="error-box hidden"></div>
+                <button type="submit" class="btn-primary" style="width: 100%; background: linear-gradient(135deg, var(--emerald), #059669); color: #041b13;">دخول إلى لوحة المشرف</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== لوحة تحكم المشرف الكاملة (Admin Panel) ==================== -->
+    <div id="admin-panel-modal" class="modal-overlay hidden">
+        <div class="modal-box admin-modal-box">
+            <div class="modal-header">
+                <h3>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                    لوحة تحكم المشرف المباشرة
+                </h3>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <button type="button" id="admin-logout-btn" class="btn-admin-del">تسجيل خروج المشرف</button>
+                    <button type="button" class="close-btn" id="close-admin-panel" aria-label="إغلاق">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab active" data-admin-tab="services">تعديل أسعار الخدمات</button>
+                <button type="button" class="admin-tab" data-admin-tab="add-service">إضافة خدمة جديدة</button>
+                <button type="button" class="admin-tab" data-admin-tab="orders">إدارة الطلبات الواردة</button>
+                <button type="button" class="admin-tab" data-admin-tab="settings">الإعدادات السريعة</button>
+            </div>
+
+            <div class="admin-body">
+                <div id="admin-tab-services">
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الخدمة</th>
+                                    <th>الأجهزة / الوصف</th>
+                                    <th>المدة</th>
+                                    <th style="width: 105px;">السعر ($)</th>
+                                    <th style="width: 140px;">إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-services-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="admin-tab-add-service" class="hidden">
+                    <form id="admin-add-service-form" style="max-width: 680px; margin: 0 auto;">
+                        <div class="admin-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="new-srv-title">اسم الخدمة</label>
+                                <input type="text" id="new-srv-title" class="field-input" required placeholder="مثال: فك شفرة آيفون T-Mobile">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="new-srv-category">الفئة</label>
+                                <select id="new-srv-category" class="field-input">
+                                    <option value="unlock">فك الشفرات</option>
+                                    <option value="frp">FRP</option>
+                                    <option value="icloud">آي كلاود</option>
+                                    <option value="imei">فحص IMEI</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="new-srv-price">السعر ($)</label>
+                                <input type="number" step="0.5" min="0.5" id="new-srv-price" class="field-input" required placeholder="15">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="new-srv-time">مدة التنفيذ</label>
+                                <input type="text" id="new-srv-time" class="field-input" required placeholder="10 - 30 دقيقة">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="new-srv-device">الأجهزة المدعومة / الوصف</label>
+                            <input type="text" id="new-srv-device" class="field-input" required placeholder="مثال: iPhone 11 - 16 Pro Max">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="new-srv-badge">شارة اختيارية (مثل: فوري، مميز)</label>
+                            <input type="text" id="new-srv-badge" class="field-input" placeholder="اختياري">
+                        </div>
+                        <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, var(--emerald), #059669); color: #041b13;">إضافة الخدمة ونشرها فوراً</button>
+                    </form>
+                </div>
+
+                <div id="admin-tab-orders" class="hidden">
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>الخدمة والجهاز</th>
+                                    <th style="width: 110px;">السعر ($)</th>
+                                    <th style="width: 165px;">حالة الطلب</th>
+                                    <th style="width: 100px;">حفظ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="admin-tab-settings" class="hidden">
+                    <form id="admin-settings-form" style="max-width: 560px; margin: 0 auto;">
+                        <div class="form-group">
+                            <label class="form-label" for="set-store-name">اسم المتجر</label>
+                            <input type="text" id="set-store-name" class="field-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="set-whatsapp">رقم الواتساب العائم (مع رمز الدولة بدون +)</label>
+                            <input type="text" id="set-whatsapp" class="field-input" dir="ltr" required placeholder="123421355">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="set-admin-pass">كلمة مرور المشرف الجديدة (اتركها فارغة إذا لا تريد تغييرها)</label>
+                            <input type="password" id="set-admin-pass" class="field-input" dir="ltr" minlength="6" placeholder="••••••">
+                        </div>
+                        <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, var(--emerald), #059669); color: #041b13;">حفظ الإعدادات</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== بانر محاكاة بريد التحقق (OTP) ==================== -->
+    <div id="email-sim-banner" class="email-sim-banner hidden">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+                <div style="font-size: 0.78rem; font-weight: 800; color: var(--cyan-light);">بريد إلكتروني وارد (محاكاة تجريبية)</div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">كود التحقق لتفعيل حسابك في بوابة فك الشفرات:</p>
+                <div id="sim-otp-code" class="sim-code">000000</div>
+            </div>
+            <button type="button" class="close-btn" onclick="document.getElementById('email-sim-banner').classList.add('hidden')" aria-label="إغلاق">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار Toast ==================== -->
+    <div id="toast" class="toast hidden">
+        <svg id="toast-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cyan-light)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="toast-msg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- ==================== زر واتساب عائم ==================== -->
+    <a id="whatsapp-fab-link" href="https://wa.me/123421355" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="تواصل عبر واتساب">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.29.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.59.82 2.02.89 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== المنطق البرمجي الكامل (Inline JS) ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_ORDERS = 'gsm_pro_orders_v2';
+            const STORAGE_USERS = 'gsm_pro_users_v2';
+            const STORAGE_SESSION = 'gsm_pro_session_v2';
+            const STORAGE_SERVICES = 'gsm_pro_services_v2';
+            const STORAGE_SETTINGS = 'gsm_pro_settings_v2';
+            const STORAGE_ADMIN_SESSION = 'gsm_pro_admin_session_v2';
+
+            const defaultServices = [
+                { id: 'srv-1', title: 'فك شفرة سامسونج رسمي (Worldwide)', category: 'unlock', device: 'Samsung Galaxy All Models', time: '1 - 6 ساعات', price: 18, badge: 'الأكثر طلباً' },
+                { id: 'srv-2', title: 'فك شفرة آيفون شبكة AT&T الأمريكية', category: 'unlock', device: 'iPhone Clean IMEI', time: '10 - 60 دقيقة', price: 12, badge: 'سريع' },
+                { id: 'srv-3', title: 'تخطي حساب جوجل Samsung FRP', category: 'frp', device: 'Samsung Android 11 - 15', time: '5 - 15 دقيقة', price: 10, badge: 'فوري' },
+                { id: 'srv-4', title: 'تخطي FRP لأجهزة شاومي وريديمي وبوكو', category: 'frp', device: 'Xiaomi / Redmi / POCO', time: '10 - 25 دقيقة', price: 14, badge: null },
+                { id: 'srv-5', title: 'تخطي FRP لهواتف أوبو وريلمي', category: 'frp', device: 'Oppo / Realme All Models', time: '15 - 30 دقيقة', price: 11, badge: null },
+                { id: 'srv-6', title: 'إزالة آي كلاود رسمي (Clean Only)', category: 'icloud', device: 'iPhone X - 16 Pro Max', time: '1 - 3 أيام عمل', price: 95, badge: 'مضمون' },
+                { id: 'srv-7', title: 'تخطي آي كلاود مع شبكة (Hello Screen)', category: 'icloud', device: 'iPhone 6s - X / iPad', time: '10 - 30 دقيقة', price: 28, badge: 'مميز' },
+                { id: 'srv-8', title: 'فحص شامل آيفون (iCloud + Carrier + Blacklist)', category: 'imei', device: 'جميع أجهزة Apple', time: '1 - 3 دقائق', price: 2.5, badge: 'فوري' }
+            ];
+
+            const defaultSettings = {
+                storeName: 'بوابة فك الشفرات',
+                whatsapp: '123421355',
+                adminPassword: 'admin123'
+            };
+
+            const categoryIcons = {
+                unlock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>',
+                frp: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+                icloud: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>',
+                imei: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>'
+            };
+
+            const defaultOrders = {
+                'GSM-1042': {
+                    service: 'تخطي حساب جوجل Samsung FRP',
+                    device: 'Samsung S23 Ultra',
+                    imei: '35693803564****',
+                    email: 'demo@gsmpro.com',
+                    price: 10,
+                    step: 3,
+                    statusText: 'مكتمل'
+                },
+                'GSM-2089': {
+                    service: 'فك شفرة سامسونج رسمي (Worldwide)',
+                    device: 'Samsung A54 5G',
+                    imei: '35128409112****',
+                    email: 'demo@gsmpro.com',
+                    price: 18,
+                    step: 2,
+                    statusText: 'جاري التنفيذ'
+                }
+            };
+
+            function loadJSON(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function saveJSON(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (e) {
+                    // تجاهل أخطاء الحفظ في الأوضاع المقيدة
+                }
+            }
+
+            let services = loadJSON(STORAGE_SERVICES, defaultServices.slice());
+            let settings = Object.assign({}, defaultSettings, loadJSON(STORAGE_SETTINGS, {}));
+            let isAdmin = loadJSON(STORAGE_ADMIN_SESSION, false);
+            let ordersDB = Object.assign({}, defaultOrders, loadJSON(STORAGE_ORDERS, {}));
+            let currentUser = loadJSON(STORAGE_SESSION, null);
+            let cart = [];
+            let activeCategory = 'all';
+            let searchQuery = '';
+            let selectedService = null;
+            let pendingUser = null;
+            let generatedOtp = '';
+            let otpInterval = null;
+            let otpSeconds = 60;
+
+            function showToast(msg, isError) {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-msg');
+                const toastIcon = document.getElementById('toast-icon');
+                toastMsg.textContent = msg;
+                toastIcon.style.stroke = isError ? 'var(--rose)' : 'var(--cyan-light)';
+                toast.classList.remove('hidden');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+            }
+
+            function renderServices() {
+                const grid = document.getElementById('services-grid');
+                const filtered = services.filter(s => {
+                    const catOk = activeCategory === 'all' || s.category === activeCategory;
+                    const qOk = s.title.toLowerCase().includes(searchQuery) || s.device.toLowerCase().includes(searchQuery);
+                    return catOk && qOk;
+                });
+
+                if (filtered.length === 0) {
+                    grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; color: var(--text-secondary);">لا توجد خدمات مطابقة لبحثك حالياً.</div>';
+                    return;
+                }
+
+                grid.innerHTML = filtered.map(s => `
+                    <article class="service-card">
+                        <div>
+                            <div class="service-top">
+                                <div class="service-icon">${categoryIcons[s.category] || categoryIcons.unlock}</div>
+                                ${s.badge ? `<span class="badge">${s.badge}</span>` : ''}
+                            </div>
+                            <h3 class="service-title">${s.title}</h3>
+                            <div class="service-meta">
+                                <span>الأجهزة: <strong>${s.device}</strong></span>
+                                <span>وقت التنفيذ: <span class="time-val">${s.time}</span></span>
+                            </div>
+                        </div>
+                        <div class="service-footer">
+                            <div>
+                                <span class="price-label">السعر</span>
+                                <span class="price-val">$${s.price}</span>
+                            </div>
+                            <div class="card-actions">
+                                <button type="button" class="btn-sm-primary" data-order="${s.id}">اطلب الآن</button>
+                                <button type="button" class="btn-icon-cart" data-add="${s.id}" title="إضافة للسلة" aria-label="إضافة للسلة">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            document.getElementById('services-grid').addEventListener('click', (e) => {
+                const orderBtn = e.target.closest('[data-order]');
+                const addBtn = e.target.closest('[data-add]');
+                if (orderBtn) openOrderModal(orderBtn.dataset.order);
+                if (addBtn) addToCart(addBtn.dataset.add);
+            });
+
+            document.querySelectorAll('#category-tabs .tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#category-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.dataset.category;
+                    renderServices();
+                });
+            });
+
+            document.getElementById('service-search').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                renderServices();
+            });
+
+            function addToCart(id) {
+                const s = services.find(item => item.id === id);
+                if (!s) return;
+                const found = cart.find(item => item.id === id);
+                if (found) found.qty += 1;
+                else cart.push(Object.assign({}, s, { qty: 1 }));
+                updateCartUI();
+                showToast('تمت إضافة الخدمة إلى السلة');
+            }
+
+            function changeCartQty(id, delta) {
+                const found = cart.find(item => item.id === id);
+                if (!found) return;
+                found.qty += delta;
+                if (found.qty <= 0) cart = cart.filter(item => item.id !== id);
+                updateCartUI();
+            }
+
+            function updateCartUI() {
+                const qty = cart.reduce((sum, i) => sum + i.qty, 0);
+                const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+                document.getElementById('cart-badge').textContent = qty;
+                document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+                document.getElementById('checkout-btn').disabled = cart.length === 0;
+
+                const box = document.getElementById('cart-items');
+                if (cart.length === 0) {
+                    box.innerHTML = '<div style="text-align: center; padding: 60px 10px; color: var(--text-muted); font-weight: 600;">سلة المشتريات فارغة حالياً</div>';
+                    return;
+                }
+
+                box.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-size: 0.88rem; font-weight: 700;">${item.title}</div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px;">$${item.price} للوحدة</div>
+                            <div class="qty-controls">
+                                <button type="button" class="qty-btn" data-qty-minus="${item.id}">-</button>
+                                <span style="font-weight: 800; font-size: 0.85rem; min-width: 18px; text-align: center;">${item.qty}</span>
+                                <button type="button" class="qty-btn" data-qty-plus="${item.id}">+</button>
+                            </div>
+                        </div>
+                        <button type="button" class="close-btn" style="color: var(--rose);" data-remove="${item.id}" aria-label="حذف">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('cart-items').addEventListener('click', (e) => {
+                const minus = e.target.closest('[data-qty-minus]');
+                const plus = e.target.closest('[data-qty-plus]');
+                const rem = e.target.closest('[data-remove]');
+                if (minus) changeCartQty(minus.dataset.qtyMinus, -1);
+                if (plus) changeCartQty(plus.dataset.qtyPlus, 1);
+                if (rem) {
+                    cart = cart.filter(i => i.id !== rem.dataset.remove);
+                    updateCartUI();
+                }
+            });
+
+            const cartDrawer = document.getElementById('cart-drawer');
+            document.getElementById('open-cart-btn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+            document.getElementById('close-cart-btn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+            cartDrawer.addEventListener('click', (e) => { if (e.target === cartDrawer) cartDrawer.classList.add('hidden'); });
+
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                const newId = 'GSM-' + Math.floor(3000 + Math.random() * 6999);
+                const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+                ordersDB[newId] = {
+                    service: cart.map(i => `${i.title} (×${i.qty})`).join(' + '),
+                    device: 'طلب سلة متعدد',
+                    imei: 'قيد المراجعة',
+                    email: currentUser ? currentUser.email : '',
+                    price: total,
+                    step: 1,
+                    statusText: 'قيد المراجعة'
+                };
+                saveJSON(STORAGE_ORDERS, ordersDB);
+                cart = [];
+                updateCartUI();
+                cartDrawer.classList.add('hidden');
+                showToast('تم إنشاء الطلب بنجاح: ' + newId);
+                window.trackDemo(newId);
+                document.getElementById('track').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            const orderModal = document.getElementById('order-modal');
+            function openOrderModal(id) {
+                selectedService = services.find(s => s.id === id);
+                if (!selectedService) return;
+                document.getElementById('modal-service-name').textContent = selectedService.title;
+                document.getElementById('modal-service-time').textContent = 'الوقت التقريبي: ' + selectedService.time;
+                document.getElementById('modal-service-price').textContent = '$' + selectedService.price;
+                document.getElementById('modal-email').value = currentUser ? currentUser.email : '';
+                orderModal.classList.remove('hidden');
+            }
+
+            document.getElementById('close-order-modal').addEventListener('click', () => orderModal.classList.add('hidden'));
+            orderModal.addEventListener('click', (e) => { if (e.target === orderModal) orderModal.classList.add('hidden'); });
+
+            document.getElementById('modal-add-cart').addEventListener('click', () => {
+                if (selectedService) addToCart(selectedService.id);
+                orderModal.classList.add('hidden');
+            });
+
+            document.getElementById('quick-order-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!selectedService) return;
+                const imei = document.getElementById('modal-imei').value.trim();
+                const email = document.getElementById('modal-email').value.trim();
+                const notes = document.getElementById('modal-notes').value.trim();
+                const newId = 'GSM-' + Math.floor(3000 + Math.random() * 6999);
+                ordersDB[newId] = {
+                    service: selectedService.title,
+                    device: selectedService.device,
+                    imei: imei.length > 8 ? imei.slice(0, 8) + '****' : imei,
+                    email: email,
+                    notes: notes,
+                    price: selectedService.price,
+                    step: 1,
+                    statusText: 'قيد المراجعة'
+                };
+                saveJSON(STORAGE_ORDERS, ordersDB);
+                e.target.reset();
+                orderModal.classList.add('hidden');
+                showToast('تم إنشاء طلبك برقم ' + newId);
+                window.trackDemo(newId);
+                document.getElementById('track').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            window.trackDemo = function (rawId) {
+                document.getElementById('track-input').value = rawId;
+                renderTrackResult(rawId);
+            };
+
+            function renderTrackResult(rawId) {
+                const id = rawId.trim().toUpperCase();
+                const res = document.getElementById('track-result');
+                res.classList.remove('hidden');
+                const order = ordersDB[id];
+
+                if (!order) {
+                    res.innerHTML = `<div class="error-box" style="text-align: center; margin: 0;">لم يتم العثور على طلب بهذا الرقم (${id}). جرّب GSM-1042 أو GSM-2089.</div>`;
+                    return;
+                }
+
+                const fillWidth = order.step === 1 ? '0%' : order.step === 2 ? '45%' : '82%';
+                const statusClass = order.step === 3 ? 'status-done' : 'status-progress';
+
+                res.innerHTML = `
+                    <div class="order-summary-box">
+                        <div>
+                            <div style="font-size: 0.78rem; color: var(--text-secondary);">رقم الطلب: <strong style="color: var(--cyan-light); font-family: ui-monospace, monospace;">${id}</strong></div>
+                            <div style="font-size: 1rem; font-weight: 800; margin-top: 4px;">${order.service}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">الجهاز: ${order.device} • IMEI: <span style="font-family: ui-monospace, monospace;">${order.imei}</span></div>
+                        </div>
+                        <span class="status-tag ${statusClass}">${order.statusText}</span>
+                    </div>
+                    <div class="progress-steps">
+                        <div class="progress-track"></div>
+                        <div class="progress-fill" style="width: ${fillWidth};"></div>
+                        <div class="step-node ${order.step >= 1 ? 'active' : ''}">
+                            <div class="step-circle">1</div>
+                            <div class="step-label">تم الاستلام</div>
+                        </div>
+                        <div class="step-node ${order.step >= 2 ? 'active' : ''}">
+                            <div class="step-circle">2</div>
+                            <div class="step-label">قيد المعالجة</div>
+                        </div>
+                        <div class="step-node ${order.step >= 3 ? 'active' : ''}">
+                            <div class="step-circle">3</div>
+                            <div class="step-label">مكتمل</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('track-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                renderTrackResult(document.getElementById('track-input').value);
+            });
+
+            const authModal = document.getElementById('auth-modal');
+            const authTabs = document.getElementById('auth-tabs');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const otpStep = document.getElementById('otp-step');
+            const otpDigits = document.querySelectorAll('.otp-digit');
+
+            function updateAuthUI() {
+                const openBtn = document.getElementById('open-auth-btn');
+                const menuWrap = document.getElementById('user-menu-wrap');
+                if (currentUser) {
+                    openBtn.classList.add('hidden');
+                    menuWrap.classList.remove('hidden');
+                    document.getElementById('user-display-name').textContent = currentUser.name;
+                    document.getElementById('user-avatar-letter').textContent = currentUser.name.trim().charAt(0);
+                    document.getElementById('dropdown-user-email').textContent = currentUser.email;
+                } else {
+                    openBtn.classList.remove('hidden');
+                    menuWrap.classList.add('hidden');
+                    document.getElementById('user-dropdown').classList.add('hidden');
+                }
+            }
+
+            function openAuthModal(mode) {
+                authModal.classList.remove('hidden');
+                authTabs.classList.remove('hidden');
+                otpStep.classList.add('hidden');
+                document.getElementById('login-error').classList.add('hidden');
+                document.getElementById('reg-error').classList.add('hidden');
+
+                if (mode === 'register') {
+                    document.getElementById('auth-modal-title').textContent = 'إنشاء حساب جديد';
+                    tabRegister.classList.add('active');
+                    tabLogin.classList.remove('active');
+                    registerForm.classList.remove('hidden');
+                    loginForm.classList.add('hidden');
+                } else {
+                    document.getElementById('auth-modal-title').textContent = 'تسجيل الدخول';
+                    tabLogin.classList.add('active');
+                    tabRegister.classList.remove('active');
+                    loginForm.classList.remove('hidden');
+                    registerForm.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('open-auth-btn').addEventListener('click', () => openAuthModal('login'));
+            document.getElementById('close-auth-modal').addEventListener('click', () => authModal.classList.add('hidden'));
+            authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.add('hidden'); });
+            tabLogin.addEventListener('click', () => openAuthModal('login'));
+            tabRegister.addEventListener('click', () => openAuthModal('register'));
+
+            document.querySelectorAll('.toggle-pw').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById(btn.dataset.target);
+                    input.type = input.type === 'password' ? 'text' : 'password';
+                });
+            });
+
+            function sendOtpCode() {
+                generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+                document.getElementById('sim-otp-code').textContent = generatedOtp;
+                document.getElementById('email-sim-banner').classList.remove('hidden');
+
+                const resendBtn = document.getElementById('resend-otp-btn');
+                otpSeconds = 60;
+                resendBtn.disabled = true;
+                resendBtn.innerHTML = 'إعادة الإرسال (<span id="otp-timer">60</span>ث)';
+                clearInterval(otpInterval);
+                otpInterval = setInterval(() => {
+                    otpSeconds -= 1;
+                    const t = document.getElementById('otp-timer');
+                    if (t) t.textContent = otpSeconds;
+                    if (otpSeconds <= 0) {
+                        clearInterval(otpInterval);
+                        resendBtn.disabled = false;
+                        resendBtn.textContent = 'إعادة إرسال الكود الآن';
+                    }
+                }, 1000);
+            }
+
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const err = document.getElementById('reg-error');
+                err.classList.add('hidden');
+
+                const name = document.getElementById('reg-name').value.trim();
+                const email = document.getElementById('reg-email').value.trim().toLowerCase();
+                const password = document.getElementById('reg-password').value;
+                const confirm = document.getElementById('reg-confirm').value;
+
+                if (password !== confirm) {
+                    err.textContent = 'كلمتا المرور غير متطابقتين.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+
+                const users = loadJSON(STORAGE_USERS, []);
+                if (users.some(u => u.email === email)) {
+                    err.textContent = 'هذا البريد مسجل مسبقاً، يرجى تسجيل الدخول.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+
+                pendingUser = { name, email, password, verified: false };
+                document.getElementById('otp-email-display').textContent = email;
+                document.getElementById('auth-modal-title').textContent = 'التحقق من البريد الإلكتروني';
+                authTabs.classList.add('hidden');
+                registerForm.classList.add('hidden');
+                otpStep.classList.remove('hidden');
+                document.getElementById('otp-error').classList.add('hidden');
+                otpDigits.forEach(d => d.value = '');
+                otpDigits[0].focus();
+                sendOtpCode();
+            });
+
+            otpDigits.forEach((input, idx) => {
+                input.addEventListener('input', () => {
+                    input.value = input.value.replace(/\D/g, '').slice(0, 1);
+                    if (input.value && idx < otpDigits.length - 1) otpDigits[idx + 1].focus();
+                });
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !input.value && idx > 0) otpDigits[idx - 1].focus();
+                });
+                input.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                    text.split('').forEach((ch, i) => { if (otpDigits[i]) otpDigits[i].value = ch; });
+                    otpDigits[Math.min(text.length, otpDigits.length - 1)].focus();
+                });
+            });
+
+            document.getElementById('verify-otp-btn').addEventListener('click', () => {
+                const code = Array.from(otpDigits).map(d => d.value).join('');
+                const err = document.getElementById('otp-error');
+                if (code.length < 6) {
+                    err.textContent = 'أدخل كود التحقق كاملاً (6 أرقام).';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                if (code !== generatedOtp) {
+                    err.textContent = 'كود التحقق غير صحيح، راجع الإشعار الظاهر أعلى الشاشة.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+
+                const users = loadJSON(STORAGE_USERS, []);
+                pendingUser.verified = true;
+                users.push(pendingUser);
+                saveJSON(STORAGE_USERS, users);
+
+                currentUser = { name: pendingUser.name, email: pendingUser.email };
+                saveJSON(STORAGE_SESSION, currentUser);
+                pendingUser = null;
+                clearInterval(otpInterval);
+                document.getElementById('email-sim-banner').classList.add('hidden');
+                authModal.classList.add('hidden');
+                registerForm.reset();
+                updateAuthUI();
+                showToast('مرحباً بك يا ' + currentUser.name + '! تم تفعيل حسابك بنجاح');
+            });
+
+            document.getElementById('resend-otp-btn').addEventListener('click', () => {
+                sendOtpCode();
+                showToast('تم إرسال كود تحقق جديد');
+            });
+
+            document.getElementById('edit-email-btn').addEventListener('click', () => openAuthModal('register'));
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const err = document.getElementById('login-error');
+                err.classList.add('hidden');
+                const email = document.getElementById('login-email').value.trim().toLowerCase();
+                const password = document.getElementById('login-password').value;
+                const found = loadJSON(STORAGE_USERS, []).find(u => u.email === email && u.password === password);
+                if (!found) {
+                    err.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+                currentUser = { name: found.name, email: found.email };
+                saveJSON(STORAGE_SESSION, currentUser);
+                authModal.classList.add('hidden');
+                loginForm.reset();
+                updateAuthUI();
+                showToast('أهلاً بعودتك يا ' + currentUser.name);
+            });
+
+            const userDropdown = document.getElementById('user-dropdown');
+            document.getElementById('user-menu-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                userDropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', () => userDropdown.classList.add('hidden'));
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                currentUser = null;
+                localStorage.removeItem(STORAGE_SESSION);
+                updateAuthUI();
+                showToast('تم تسجيل الخروج بنجاح');
+            });
+
+            const ordersModal = document.getElementById('orders-modal');
+            document.getElementById('my-orders-btn').addEventListener('click', () => {
+                userDropdown.classList.add('hidden');
+                const list = document.getElementById('my-orders-list');
+                const entries = Object.entries(ordersDB).filter(([, o]) => currentUser && o.email === currentUser.email);
+                if (entries.length === 0) {
+                    list.innerHTML = '<div style="text-align: center; padding: 24px; color: var(--text-secondary);">لا توجد طلبات مرتبطة بهذا البريد الإلكتروني حتى الآن.</div>';
+                } else {
+                    list.innerHTML = entries.map(([id, o]) => `
+                        <div class="order-summary-box" style="margin: 0;">
+                            <div>
+                                <div style="font-size: 0.78rem; color: var(--cyan-light); font-family: ui-monospace, monospace; font-weight: 800;">${id}</div>
+                                <div style="font-size: 0.9rem; font-weight: 700;">${o.service}</div>
+                            </div>
+                            <span class="status-tag ${o.step === 3 ? 'status-done' : 'status-progress'}">${o.statusText}</span>
+                        </div>
+                    `).join('');
+                }
+                ordersModal.classList.remove('hidden');
+            });
+
+            document.getElementById('close-orders-modal').addEventListener('click', () => ordersModal.classList.add('hidden'));
+            ordersModal.addEventListener('click', (e) => { if (e.target === ordersModal) ordersModal.classList.add('hidden'); });
+
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                document.getElementById('mobile-nav').classList.toggle('hidden');
+            });
+            document.querySelectorAll('#mobile-nav a').forEach(a => {
+                a.addEventListener('click', () => document.getElementById('mobile-nav').classList.add('hidden'));
+            });
+
+            const adminLoginModal = document.getElementById('admin-login-modal');
+            const adminPanelModal = document.getElementById('admin-panel-modal');
+            const adminActiveBar = document.getElementById('admin-active-bar');
+
+            function applyStoreSettings() {
+                const brandEl = document.getElementById('brand-title-el');
+                if (brandEl) brandEl.textContent = settings.storeName;
+                const waLink = document.getElementById('whatsapp-fab-link');
+                if (waLink) waLink.href = 'https://wa.me/' + settings.whatsapp.replace(/\D/g, '');
+                document.title = settings.storeName + ' | GSM Pro - خدمات الموبايل الرقمية';
+            }
+
+            function updateAdminBarUI() {
+                if (isAdmin) adminActiveBar.classList.remove('hidden');
+                else adminActiveBar.classList.add('hidden');
+            }
+
+            function openAdminEntry() {
+                if (isAdmin) {
+                    renderAdminServices();
+                    renderAdminOrders();
+                    document.getElementById('set-store-name').value = settings.storeName;
+                    document.getElementById('set-whatsapp').value = settings.whatsapp;
+                    document.getElementById('set-admin-pass').value = '';
+                    adminPanelModal.classList.remove('hidden');
+                } else {
+                    document.getElementById('admin-login-error').classList.add('hidden');
+                    adminLoginModal.classList.remove('hidden');
+                }
+            }
+
+            function checkSecretAdminTrigger() {
+                const hashAdmin = window.location.hash.toLowerCase() === '#admin';
+                const queryAdmin = new URLSearchParams(window.location.search).get('admin') === '1';
+                if (hashAdmin || queryAdmin) {
+                    openAdminEntry();
+                }
+            }
+
+            window.addEventListener('hashchange', checkSecretAdminTrigger);
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+                    e.preventDefault();
+                    openAdminEntry();
+                }
+            });
+
+            document.getElementById('bar-open-admin').addEventListener('click', openAdminEntry);
+            document.getElementById('close-admin-login').addEventListener('click', () => adminLoginModal.classList.add('hidden'));
+            document.getElementById('close-admin-panel').addEventListener('click', () => adminPanelModal.classList.add('hidden'));
+            adminLoginModal.addEventListener('click', (e) => { if (e.target === adminLoginModal) adminLoginModal.classList.add('hidden'); });
+            adminPanelModal.addEventListener('click', (e) => { if (e.target === adminPanelModal) adminPanelModal.classList.add('hidden'); });
+
+            document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const user = document.getElementById('admin-user-input').value.trim().toLowerCase();
+                const pass = document.getElementById('admin-pass-input').value;
+                const err = document.getElementById('admin-login-error');
+                if ((user === 'admin' || user === 'admin@gsmpro.com') && pass === settings.adminPassword) {
+                    isAdmin = true;
+                    saveJSON(STORAGE_ADMIN_SESSION, true);
+                    adminLoginModal.classList.add('hidden');
+                    e.target.reset();
+                    updateAdminBarUI();
+                    openAdminEntry();
+                    showToast('تم تفعيل وضع المشرف بنجاح');
+                } else {
+                    err.textContent = 'بيانات المشرف غير صحيحة.';
+                    err.classList.remove('hidden');
+                }
+            });
+
+            function logoutAdmin() {
+                isAdmin = false;
+                saveJSON(STORAGE_ADMIN_SESSION, false);
+                adminPanelModal.classList.add('hidden');
+                updateAdminBarUI();
+                showToast('تم تسجيل الخروج من وضع المشرف');
+            }
+
+            document.getElementById('admin-logout-btn').addEventListener('click', logoutAdmin);
+            document.getElementById('bar-logout-admin').addEventListener('click', logoutAdmin);
+
+            document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-admin-tab]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const target = btn.dataset.adminTab;
+                    ['services', 'add-service', 'orders', 'settings'].forEach(name => {
+                        document.getElementById('admin-tab-' + name).classList.toggle('hidden', name !== target);
+                    });
+                    if (target === 'orders') renderAdminOrders();
+                    if (target === 'services') renderAdminServices();
+                });
+            });
+
+            function renderAdminServices() {
+                const tbody = document.getElementById('admin-services-tbody');
+                tbody.innerHTML = services.map(s => `
+                    <tr data-srv-row="${s.id}">
+                        <td><input type="text" class="admin-input" data-field="title" value="${s.title}"></td>
+                        <td><input type="text" class="admin-input" data-field="device" value="${s.device}"></td>
+                        <td><input type="text" class="admin-input" data-field="time" value="${s.time}"></td>
+                        <td><input type="number" step="0.5" min="0" class="admin-input" data-field="price" value="${s.price}" dir="ltr"></td>
+                        <td>
+                            <div style="display: flex; gap: 6px;">
+                                <button type="button" class="btn-admin-save" data-save-srv="${s.id}">حفظ</button>
+                                <button type="button" class="btn-admin-del" data-del-srv="${s.id}">حذف</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('admin-services-tbody').addEventListener('click', (e) => {
+                const saveBtn = e.target.closest('[data-save-srv]');
+                const delBtn = e.target.closest('[data-del-srv]');
+                if (saveBtn) {
+                    const id = saveBtn.dataset.saveSrv;
+                    const row = saveBtn.closest('tr');
+                    const srv = services.find(item => item.id === id);
+                    if (!srv || !row) return;
+                    srv.title = row.querySelector('[data-field="title"]').value.trim() || srv.title;
+                    srv.device = row.querySelector('[data-field="device"]').value.trim() || srv.device;
+                    srv.time = row.querySelector('[data-field="time"]').value.trim() || srv.time;
+                    srv.price = Math.max(0, parseFloat(row.querySelector('[data-field="price"]').value) || 0);
+                    saveJSON(STORAGE_SERVICES, services);
+                    cart.forEach(c => {
+                        if (c.id === id) {
+                            c.title = srv.title;
+                            c.price = srv.price;
+                        }
+                    });
+                    renderServices();
+                    updateCartUI();
+                    showToast('تم حفظ تعديل الخدمة وتحديث السعر فوراً');
+                }
+                if (delBtn) {
+                    const id = delBtn.dataset.delSrv;
+                    services = services.filter(item => item.id !== id);
+                    cart = cart.filter(c => c.id !== id);
+                    saveJSON(STORAGE_SERVICES, services);
+                    renderAdminServices();
+                    renderServices();
+                    updateCartUI();
+                    showToast('تم حذف الخدمة من المتجر');
+                }
+            });
+
+            document.getElementById('admin-add-service-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newSrv = {
+                    id: 'srv-' + Date.now(),
+                    title: document.getElementById('new-srv-title').value.trim(),
+                    category: document.getElementById('new-srv-category').value,
+                    price: Math.max(0.5, parseFloat(document.getElementById('new-srv-price').value) || 1),
+                    time: document.getElementById('new-srv-time').value.trim(),
+                    device: document.getElementById('new-srv-device').value.trim(),
+                    badge: document.getElementById('new-srv-badge').value.trim() || null
+                };
+                services.unshift(newSrv);
+                saveJSON(STORAGE_SERVICES, services);
+                e.target.reset();
+                renderServices();
+                renderAdminServices();
+                showToast('تمت إضافة الخدمة الجديدة ونشرها في المتجر');
+            });
+
+            function renderAdminOrders() {
+                const tbody = document.getElementById('admin-orders-tbody');
+                const entries = Object.entries(ordersDB);
+                if (entries.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-secondary);">لا توجد طلبات مسجلة حالياً.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = entries.map(([id, o]) => `
+                    <tr data-ord-row="${id}">
+                        <td style="font-family: ui-monospace, monospace; color: var(--cyan-light); font-weight: 800;">${id}</td>
+                        <td>
+                            <div style="font-weight: 700;">${o.service}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">${o.device || ''} • ${o.imei || ''}</div>
+                        </td>
+                        <td><input type="number" step="0.5" min="0" class="admin-input" data-ord-price value="${o.price !== undefined ? o.price : 0}" dir="ltr"></td>
+                        <td>
+                            <select class="admin-input" data-ord-status>
+                                <option value="قيد المراجعة" ${o.statusText === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
+                                <option value="جاري التنفيذ" ${o.statusText === 'جاري التنفيذ' ? 'selected' : ''}>جاري التنفيذ</option>
+                                <option value="مكتمل" ${o.statusText === 'مكتمل' || o.statusText === 'مكتمل بنجاح' ? 'selected' : ''}>مكتمل</option>
+                                <option value="ملغي" ${o.statusText === 'ملغي' ? 'selected' : ''}>ملغي</option>
+                            </select>
+                        </td>
+                        <td><button type="button" class="btn-admin-save" data-save-ord="${id}">تحديث</button></td>
+                    </tr>
+                `).join('');
+            }
+
+            document.getElementById('admin-orders-tbody').addEventListener('click', (e) => {
+                const saveBtn = e.target.closest('[data-save-ord]');
+                if (!saveBtn) return;
+                const id = saveBtn.dataset.saveOrd;
+                const row = saveBtn.closest('tr');
+                const ord = ordersDB[id];
+                if (!ord || !row) return;
+                const newPrice = Math.max(0, parseFloat(row.querySelector('[data-ord-price]').value) || 0);
+                const newStatus = row.querySelector('[data-ord-status]').value;
+                ord.price = newPrice;
+                ord.statusText = newStatus;
+                ord.step = newStatus === 'مكتمل' ? 3 : newStatus === 'جاري التنفيذ' ? 2 : 1;
+                saveJSON(STORAGE_ORDERS, ordersDB);
+                if (document.getElementById('track-input').value.trim().toUpperCase() === id) {
+                    renderTrackResult(id);
+                }
+                showToast('تم تحديث الطلب ' + id + ' بنجاح');
+            });
+
+            document.getElementById('admin-settings-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                settings.storeName = document.getElementById('set-store-name').value.trim() || defaultSettings.storeName;
+                settings.whatsapp = document.getElementById('set-whatsapp').value.trim() || defaultSettings.whatsapp;
+                const newPass = document.getElementById('set-admin-pass').value.trim();
+                if (newPass.length >= 6) settings.adminPassword = newPass;
+                saveJSON(STORAGE_SETTINGS, settings);
+                applyStoreSettings();
+                document.getElementById('set-admin-pass').value = '';
+                showToast('تم حفظ إعدادات المتجر بنجاح');
+            });
+
+            applyStoreSettings();
+            updateAdminBarUI();
+            renderServices();
+            updateCartUI();
+            updateAuthUI();
+            checkSecretAdminTrigger();
+        })();
+    </script>
+</body>
+</html>
